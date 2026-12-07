@@ -61,7 +61,7 @@ def load_ngsim(path, location):
         "vehicle_id": df["vehicle_id"],
         "frame": df["Frame_ID"],
         "t": df["Frame_ID"] * DT,          # frames -> seconds
-        "x": df["Local_Y"] * FT,           # ALONG the road
+        "x": (df["Local_Y"] - df["v_Length"] / 2) * FT,   # front bumper -> vehicle centre
         "y": df["Local_X"] * FT,           # ACROSS the road
         "v": df["v_Vel"] * FT,             # ft/s -> m/s
         "a_raw": df["v_Acc"] * FT,         # ft/s² -> m/s² (noisy; comparison only)
@@ -73,9 +73,9 @@ def load_ngsim(path, location):
         "following_id": df["following_id"],
     })
 
-    n_zero = (out["x"] == 0).sum()
-    out = out[out["x"] > 0]
-    print(f"{location}: removed {n_zero} rows stuck at x = 0 (entry glitch)")
+    stuck = (df["Local_Y"] == 0).to_numpy()
+    out = out[~stuck]
+    print(f"{location}: removed {stuck.sum()} rows stuck at Local_Y = 0 (entry glitch)")
     
     n_before = len(out)
     out = out.drop_duplicates(subset=["vehicle_id", "frame"])
