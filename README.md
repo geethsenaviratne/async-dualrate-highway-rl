@@ -1,6 +1,6 @@
-# Asynchronous Dual-Rate Hierarchical Policy for Highway Driving
+# Asynchronous Dual-Rate Control for Safe Hazard Avoidance in Autonomous Highway Driving 
 
-SE4012 research project. Slow planner (2 Hz) + fast bounded residual SAC controller (100 Hz),
+Research project. Slow planner (2 Hz) + fast bounded residual SAC controller (100 Hz),
 evaluated on NGSIM / highD hazard scenarios in highway-env.
 
 ## Setup
