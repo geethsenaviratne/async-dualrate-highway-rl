@@ -37,8 +37,6 @@ def print_versions():
 def make_env(vehicles_count=50, dynamical=False):
     import gymnasium as gym
     import highway_env
-import utils.transport
-import utils.session
     gym.register_envs(highway_env)
 
     config = {

@@ -17,5 +17,3 @@ __pycache__/
 .venv/
 venv/
 .ipynb_checkpoints/
-config.bat
-node_modules
